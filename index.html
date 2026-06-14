@@ -5,6 +5,15 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <title>Catálogo Essen — Venta Directa</title>
 
+    <!-- SEO & WhatsApp link preview -->
+    <meta name="description" content="Catálogo oficial de productos Essen. Ollas, cacerolas, termos, mates y utensilios originales con garantía de por vida. Hacé tu encargo por WhatsApp.">
+    <meta property="og:type"        content="website">
+    <meta property="og:title"       content="Catálogo Essen — Ollas, Termos y Más">
+    <meta property="og:description" content="Productos Essen originales con garantía de por vida. Pedidos con entrega a domicilio. ¡Consultanos por WhatsApp!">
+    <meta property="og:image"       content="https://lorenzoengraf10-dot.github.io/essen/images/cacerola-24.jpg">
+    <meta property="og:url"         content="https://lorenzoengraf10-dot.github.io/essen/">
+    <meta name="theme-color"        content="#1a4f8a">
+
     <!-- Google Analytics 4 -->
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-RV6V4LBQSZ"></script>
     <script>
@@ -45,7 +54,10 @@
             --r:          14px;
         }
 
-        html { scroll-behavior: smooth; }
+        html {
+            scroll-behavior: smooth;
+            scroll-padding-top: 148px; /* header 90px + cat-bar ~58px */
+        }
 
         body {
             font-family: var(--font-body);
@@ -537,7 +549,7 @@
             align-items: center;
             gap: 18px;
         }
-        .delivery-band-icon { font-size: 54px; flex-shrink: 0; line-height: 1; }
+        .delivery-band-icon { font-size: 54px; flex-shrink: 0; line-height: 1; color: #fff; }
         .delivery-band-text strong {
             display: block;
             font-size: clamp(17px, 4vw, 22px);
@@ -547,7 +559,6 @@
             margin-bottom: 4px;
         }
         .delivery-band-text span { font-size: 14px; color: rgba(255,255,255,.8); }
-        .delivery-band-icon { color: #fff; }
 
         .trust-strip {
             background: var(--dark);
@@ -627,9 +638,11 @@
            RESPONSIVE
         ============================================================ */
         @media (max-width: 768px) {
+            html { scroll-padding-top: 126px; /* header 70px + cat-bar ~56px */ }
+
             body {
                 padding-top: 70px;
-                padding-bottom: calc(64px + env(safe-area-inset-bottom));
+                padding-bottom: calc(72px + env(safe-area-inset-bottom));
             }
 
             .header-inner {
@@ -653,7 +666,7 @@
                 align-items: flex-start;
             }
 
-            .anchor-offset { height: 80px; margin-top: -80px; }
+            .anchor-offset { height: 126px; margin-top: -126px; }
             .cat-bar { top: 70px; }
             .cat-bar-inner { justify-content: flex-start; min-width: max-content; }
             .cat-pill { font-size: 14px; padding: 0 18px; height: 48px; }
@@ -664,6 +677,25 @@
 
         @media (max-width: 480px) {
             .grid { grid-template-columns: 1fr; }
+
+            /* Larger product photos on small phones — easier to see product details */
+            .card-visual { height: 240px; }
+
+            /* Easier to read for 35–55 age group */
+            .card-title { font-size: 20px; }
+            .card-desc  { font-size: 15px; -webkit-line-clamp: 4; }
+            .card-body  { padding: 20px; gap: 12px; }
+
+            /* Larger WhatsApp CTA tap target */
+            .btn-wa-full { padding: 16px; font-size: 15.5px; }
+
+            /* Hero adjustments */
+            .hero h1 { font-size: clamp(32px, 9vw, 44px); }
+            .hero p   { font-size: 16px; }
+
+            /* Delivery band bigger on small screen */
+            .delivery-band { padding: 24px 20px; }
+            .delivery-band-icon { font-size: 44px; }
         }
 
         @media (min-width: 481px) and (max-width: 767px) {
@@ -776,7 +808,7 @@
             pointer-events: none;
             transition: transform .2s;
         }
-        .card-photo:hover::after { transform: scale(1.2); }
+        @media (hover: hover) { .card-photo:hover::after { transform: scale(1.2); } }
 
         .lightbox {
             position: fixed; inset: 0; z-index: 9999;
@@ -870,7 +902,7 @@
             <a href="#seccion-ollas"       class="btn btn-ghost">🥘 Ollas</a>
             <a href="#seccion-termos"      class="btn btn-ghost">☕ Termos</a>
             <a href="#seccion-utensilios"  class="btn btn-ghost">🥄 Utensilios</a>
-            <a href="https://wa.me/5492920511057?text=Hola,%20quiero%20hacer%20un%20encargo%20del%20catálogo" class="btn btn-dark" target="_blank" rel="noopener">🛒 Encargar</a>
+            <a href="https://wa.me/5492920511057?text=Hola,%20quiero%20hacer%20un%20encargo%20del%20cat%C3%A1logo" class="btn btn-dark" target="_blank" rel="noopener">🛒 Encargar</a>
             <a href="https://wa.me/5492920511057?text=Hola,%20tengo%20una%20consulta%20sobre%20los%20productos%20Essen" class="btn btn-wa" target="_blank" rel="noopener">💬 Consultar</a>
         </nav>
 
@@ -889,7 +921,7 @@
         <h1>La cocina que<br><span>siempre quisiste</span></h1>
         <p>Productos Essen originales con garantía de por vida. Atención personalizada y asesoramiento para tu cocina.</p>
         <div class="hero-actions">
-            <a href="https://wa.me/5492920511057?text=Hola,%20quiero%20hacer%20un%20encargo%20del%20catálogo" class="btn btn-wa" target="_blank" rel="noopener">🛒 Hacer un Encargo</a>
+            <a href="https://wa.me/5492920511057?text=Hola,%20quiero%20hacer%20un%20encargo%20del%20cat%C3%A1logo" class="btn btn-wa" target="_blank" rel="noopener">🛒 Hacer un Encargo</a>
             <a href="#seccion-ollas" class="btn btn-dark">Ver Catálogo ↓</a>
         </div>
     </div>
@@ -1415,8 +1447,8 @@
             <p class="footer-sub">Escribime directo. Estoy para asesorarte en lo que necesites para tu cocina.</p>
             <a href="tel:+5492920511057" class="footer-phone">📲 2920 511057</a>
             <div class="footer-actions">
-                <a href="https://wa.me/5492920511057?text=Hola,%20quiero%20hacer%20un%20encargo%20del%20catálogo" class="btn btn-wa" style="padding:15px 32px;font-size:15px;" target="_blank" rel="noopener">🛒 Hacer un Encargo</a>
-                <a href="https://wa.me/5492920511057?text=Hola,%20vengo%20desde%20tu%20catálogo%20y%20quiero%20hacer%20una%20consulta" class="btn btn-dark" style="padding:15px 32px;font-size:15px;" target="_blank" rel="noopener">💬 Hacer una Consulta</a>
+                <a href="https://wa.me/5492920511057?text=Hola,%20quiero%20hacer%20un%20encargo%20del%20cat%C3%A1logo" class="btn btn-wa" style="padding:15px 32px;font-size:15px;" target="_blank" rel="noopener">🛒 Hacer un Encargo</a>
+                <a href="https://wa.me/5492920511057?text=Hola,%20vengo%20desde%20tu%20cat%C3%A1logo%20y%20quiero%20hacer%20una%20consulta" class="btn btn-dark" style="padding:15px 32px;font-size:15px;" target="_blank" rel="noopener">💬 Hacer una Consulta</a>
             </div>
         </div>
     </div>
@@ -1427,7 +1459,14 @@
 
 
 <script>
-    // Smooth scroll for anchor links
+document.addEventListener('DOMContentLoaded', function () {
+
+    // Safe GA4 wrapper — no crash if analytics is blocked by ad-blocker
+    function track(name, params) {
+        if (typeof gtag === 'function') gtag('event', name, params);
+    }
+
+    // Smooth scroll for ALL anchor links (including mobile nav loaded after this script)
     document.querySelectorAll('a[href^="#"]').forEach(a => {
         a.addEventListener('click', e => {
             const target = document.querySelector(a.getAttribute('href'));
@@ -1438,11 +1477,10 @@
         });
     });
 
-    // Tracking de clicks en botones de WhatsApp
+    // GA4: WhatsApp button clicks
     document.querySelectorAll('a[href*="wa.me"]').forEach(link => {
-        link.addEventListener('click', function() {
+        link.addEventListener('click', function () {
             let label = 'general';
-
             const card = this.closest('.card');
             if (card) {
                 label = card.querySelector('.card-title')?.textContent?.trim() || 'producto';
@@ -1455,21 +1493,14 @@
             } else if (this.closest('header')) {
                 label = this.textContent.includes('Encargar') ? 'header_encargo' : 'header_consulta';
             }
-
-            gtag('event', 'whatsapp_click', {
-                event_category: 'contacto',
-                event_label: label
-            });
+            track('whatsapp_click', { event_category: 'contacto', event_label: label });
         });
     });
 
-    // Tracking de click en número de teléfono
+    // GA4: phone number click
     document.querySelectorAll('a[href^="tel:"]').forEach(link => {
         link.addEventListener('click', () => {
-            gtag('event', 'phone_click', {
-                event_category: 'contacto',
-                event_label: 'footer_telefono'
-            });
+            track('phone_click', { event_category: 'contacto', event_label: 'footer_telefono' });
         });
     });
 
@@ -1482,22 +1513,20 @@
             }
         });
     }, { threshold: 0.15 });
-
     document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
 
-    // Category pill activa según sección visible
-    const catPillMap = {
-        'seccion-combos':      document.querySelector('.cat-pill[href="#seccion-combos"]'),
-        'seccion-ollas':       document.querySelector('.cat-pill[href="#seccion-ollas"]'),
-        'seccion-termos':      document.querySelector('.cat-pill[href="#seccion-termos"]'),
-        'seccion-utensilios':  document.querySelector('.cat-pill[href="#seccion-utensilios"]'),
-    };
+    // Category pill — built dynamically from DOM so adding sections never breaks it
+    const catPillMap = {};
+    document.querySelectorAll('.cat-pill[href^="#"]').forEach(pill => {
+        catPillMap[pill.getAttribute('href').slice(1)] = pill;
+    });
     const activatePill = (id) => {
-        Object.values(catPillMap).forEach(p => p?.classList.remove('active'));
-        catPillMap[id]?.classList.add('active');
-        // auto-scroll pill into view on mobile
+        Object.values(catPillMap).forEach(p => p.classList.remove('active'));
         const pill = catPillMap[id];
-        if (pill) pill.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'center' });
+        if (pill) {
+            pill.classList.add('active');
+            pill.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'center' });
+        }
     };
     const sectionObs = new IntersectionObserver((entries) => {
         entries.forEach(entry => {
@@ -1508,8 +1537,8 @@
     }, { rootMargin: '-95px 0px -52% 0px', threshold: 0 });
     document.querySelectorAll('.section-wrap').forEach(el => sectionObs.observe(el));
 
-
     // ── Lightbox ──────────────────────────────────────────────────────────
+    // All elements exist now because DOMContentLoaded fires after full parse
     const lb     = document.getElementById('lightbox');
     const lbImg  = document.getElementById('lightbox-img');
     const lbCat  = document.getElementById('lightbox-cat');
@@ -1519,6 +1548,8 @@
     const lbX    = document.getElementById('lightbox-close');
 
     let _lbScrollY = 0;
+    let _savedBodyStyle = '';
+
     document.querySelectorAll('.card-photo').forEach(el => {
         el.setAttribute('role', 'button');
         el.setAttribute('tabindex', '0');
@@ -1526,31 +1557,34 @@
             const card = el.closest('.card');
             const img  = el.querySelector('img');
             const wa   = card.querySelector('.btn-wa-full');
-            lbImg.src    = img.src;
-            lbImg.alt    = img.alt;
-            lbCat.textContent  = card.querySelector('.card-cat')?.textContent  || '';
-            lbTtl.textContent  = card.querySelector('.card-title')?.textContent || '';
-            lbDesc.textContent = card.querySelector('.card-desc')?.textContent  || '';
-            lbWa.href    = wa?.href || '#';
+            lbImg.src             = img ? img.src : '';
+            lbImg.alt             = img ? img.alt : '';
+            lbCat.textContent     = card.querySelector('.card-cat')?.textContent  || '';
+            lbTtl.textContent     = card.querySelector('.card-title')?.textContent || '';
+            lbDesc.textContent    = card.querySelector('.card-desc')?.textContent  || '';
+            lbWa.href             = wa?.href || '#';
             lb.classList.add('open');
-            // iOS-safe scroll lock
+            // iOS-safe scroll lock — save and restore any pre-existing body styles
             _lbScrollY = window.scrollY;
+            _savedBodyStyle = document.body.style.cssText;
             document.body.style.cssText = `overflow:hidden;position:fixed;top:-${_lbScrollY}px;width:100%;`;
-            gtag('event', 'product_zoom', { event_category: 'catalogo', event_label: lbTtl.textContent });
+            lbX.focus();
+            track('product_zoom', { event_category: 'catalogo', event_label: lbTtl.textContent });
         };
         el.addEventListener('click', openLb);
-        el.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') openLb(); });
+        el.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openLb(); } });
     });
 
     const closeLb = () => {
         lb.classList.remove('open');
-        document.body.style.cssText = '';
+        document.body.style.cssText = _savedBodyStyle;
         window.scrollTo(0, _lbScrollY);
     };
     lbX.addEventListener('click', closeLb);
     lb.addEventListener('click', e => { if (e.target === lb) closeLb(); });
     document.addEventListener('keydown', e => { if (e.key === 'Escape') closeLb(); });
 
+});
 </script>
 
 
